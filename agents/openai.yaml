@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chart Aesthetic Logic"
+  short_description: "Improve Python charts with clear visual hierarchy"
+  default_prompt: "Use $chart-aesthetic-logic to improve this Python chart while preserving its data semantics."

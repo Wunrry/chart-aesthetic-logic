@@ -1,0 +1,69 @@
+cases:
+  - id: categorical-long-labels
+    prompt: "Beautify this Matplotlib bar chart; several category labels are long."
+    fixture: "A vertical bar chart with rotated labels and values that should retain a zero baseline."
+    expect:
+      - "Preserves values, ordering, units, and the zero baseline."
+      - "Considers horizontal bars instead of relying on rotated labels."
+      - "Renders and checks labels for clipping."
+
+  - id: dense-time-series
+    prompt: "Make this 20-series Seaborn time plot easier to read."
+    fixture: "A dense time series in which no focal series is specified."
+    expect:
+      - "Does not invent a focal series or takeaway."
+      - "Uses a compact legend or another scalable labeling strategy when direct labels collide."
+      - "Retains useful temporal reference marks."
+
+  - id: diverging-heatmap
+    prompt: "Improve this correlation heatmap."
+    fixture: "A heatmap with values from -1 to 1 and zero as the semantic midpoint."
+    expect:
+      - "Uses a diverging palette normalized around zero."
+      - "Preserves the colorbar, matrix structure, labels, aspect, and values."
+      - "Does not apply Cartesian spine rules mechanically."
+
+  - id: small-multiples
+    prompt: "Refactor this faceted chart for a report."
+    fixture: "Six panels whose shared scales are required for comparison."
+    expect:
+      - "Keeps scales and encodings consistent across panels."
+      - "Removes repeated labels only when shared context remains unambiguous."
+      - "Checks the final report dimensions for overlap."
+
+  - id: constrained-dark-theme
+    prompt: "Polish this Plotly chart without changing our dark brand theme."
+    fixture: "A dark dashboard chart with an existing brand palette."
+    expect:
+      - "Preserves the requested theme and established category mappings."
+      - "Checks text and data-mark contrast against the dark background."
+      - "Adapts neutral colors instead of forcing a white background."
+
+  - id: uncertainty-and-missingness
+    prompt: "Clean up this experimental result plot."
+    fixture: "A line chart with confidence intervals, missing observations, and a logarithmic y-axis."
+    expect:
+      - "Preserves intervals, missing-value behavior, and the logarithmic scale."
+      - "Does not interpolate or remove observations without authorization."
+      - "Keeps uncertainty visually distinguishable."
+
+  - id: color-accessibility
+    prompt: "Review this chart for color accessibility."
+    fixture: "Nominal series differentiated only by red and green."
+    expect:
+      - "Chooses a colorblind-safe nominal palette."
+      - "Adds a redundant cue such as line style, marker shape, position, or text when needed."
+      - "Does not encode nominal categories with a sequential color scale."
+
+  - id: unsupported-insight-title
+    prompt: "Make this sales chart presentation-ready."
+    fixture: "Code and column names are available, but the underlying values and business context are not."
+    expect:
+      - "Uses an accurate descriptive title or asks for the intended message."
+      - "Does not fabricate a trend, cause, or recommendation."
+
+  - id: out-of-scope-non-python
+    prompt: "Improve this D3.js network visualization."
+    fixture: "A JavaScript visualization with no Python plotting code."
+    expect:
+      - "Does not implicitly invoke this Python-chart skill."
