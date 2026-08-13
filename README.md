@@ -1,5 +1,7 @@
 # Chart Aesthetic Logic
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 An AI agent skill for creating, reviewing, and refining Python charts in Matplotlib, Seaborn, and Plotly. It guides an agent through visual hierarchy, scale-aware color, decluttering, annotation, accessibility, and rendered-output verification while protecting the chart's data and statistical meaning.
 
 ## Install
