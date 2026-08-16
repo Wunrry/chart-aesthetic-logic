@@ -27,7 +27,17 @@ Proceed only when the request explicitly concerns a data visualization and inclu
 
 Complete this step when every visible encoding has a known purpose and the constraints that govern the result are accounted for.
 
-### 2. Preserve semantics
+### 2. Select the toolchain and dependencies
+
+- Keep the existing plotting library when it can satisfy the output, interaction, and statistical requirements. Migrate only when another tool removes a real limitation, not merely to restyle a chart.
+- For rapid EDA and statistical graphics over tidy Pandas data, prefer Seaborn when its figure-level mappings, distribution plots, categorical plots, KDE, aggregation, or error-bar APIs reduce manual work. Set and verify the estimator, error-bar meaning, bootstrap behavior, and category ordering rather than accepting statistical defaults blindly.
+- For static papers, theses, and print-ready figures, prefer Matplotlib for precise control. Add SciencePlots when a `science`, `ieee`, `nature`, or related style matches the target format; apply it through a local style context, verify the journal's current dimensions and typography rules, and check LaTeX/font availability or use an appropriate `no-latex` combination.
+- For web reports and interactive dashboards, prefer Plotly when hover, zoom, selection, or browser embedding is required. Use a host such as Dash or Streamlit when the task needs cross-filtering, application state, or controls across multiple figures.
+- When the selected tool is missing and dependency changes are in scope, install it with the project's package manager, update the manifest and lockfile, and verify both import and rendering. Keep dependencies project-local. When environment changes are out of scope, use the best fitting installed tool or state the missing dependency.
+
+Complete this step when the chosen stack fits the delivery medium and required semantics, and every added dependency has a necessary capability.
+
+### 3. Preserve semantics
 
 Keep these properties unchanged unless the user requests a semantic change:
 
@@ -38,7 +48,7 @@ Keep these properties unchanged unless the user requests a semantic change:
 
 Make any necessary semantic change explicit in the response. Complete this step when the original and revised charts encode the same facts.
 
-### 3. Build a perceptually honest hierarchy
+### 4. Build a perceptually honest hierarchy
 
 - Use neutral structure, restrained context, and a small amount of emphasis. Treat 60-30-10 as a hierarchy heuristic, not a measurable area ratio.
 - Match color to meaning:
@@ -53,7 +63,7 @@ Make any necessary semantic change explicit in the response. Complete this step 
 
 Complete this step when viewers can identify the comparison, context, and emphasis without decoding decorative elements.
 
-### 4. Apply signal economy by chart type
+### 5. Apply signal economy by chart type
 
 - Start with flat data marks and a restrained background. Add an effect only when it encodes meaning or materially improves lookup, grouping, or comparison.
 - Cartesian charts: keep gridlines on the axes needed for value lookup; lighten or remove spines that do not anchor a scale; remove duplicate ticks and labels; prefer horizontal bars when long category labels would otherwise rotate.
@@ -65,7 +75,7 @@ Complete this step when viewers can identify the comparison, context, and emphas
 
 Complete this step when every remaining non-data mark has a specific role in orientation, lookup, comparison, or interpretation.
 
-### 5. Render and verify
+### 6. Render and verify
 
 - Run the plotting code and render the actual target format whenever the environment permits.
 - Check for exceptions, new warnings, clipped text, overlapping annotations, unreadable ticks, unstable direct labels, and misleading color normalization.
