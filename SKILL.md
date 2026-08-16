@@ -1,11 +1,15 @@
 ---
 name: chart-aesthetic-logic
-description: Create, refactor, or review Python charts in Matplotlib, Seaborn, or Plotly. Use for chart readability, visual hierarchy, color scales, annotation, accessibility, publication styling, dashboard styling, and decluttering while preserving data and statistical meaning.
+description: "Python data-visualization work in Matplotlib, Seaborn, or Plotly: use only when the user explicitly asks to create, modify, refactor, style, or technically review a chart or plot, or provides plotting code. Do not use for generic image viewing, image description, OCR, captioning, or non-chart image editing."
 ---
 
 # Chart Aesthetic Logic
 
 Improve the chart's communication without changing what its data says. Treat the rules below as defaults that yield to the chart type, output medium, accessibility needs, brand system, and explicit user constraints.
+
+## Scope Gate
+
+Proceed only when the request explicitly concerns a data visualization and includes a chart/plot task, Python plotting code, or a named plotting library. A request to view, describe, OCR, caption, classify, or edit a generic image is outside this skill; handle it without applying chart-aesthetic rules.
 
 ## Workflow
 
