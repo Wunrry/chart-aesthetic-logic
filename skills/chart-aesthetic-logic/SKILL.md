@@ -11,6 +11,11 @@ Improve the chart's communication without changing what its data says. Treat the
 
 Proceed only when the request explicitly concerns a data visualization and includes a chart/plot task, Python plotting code, or a named plotting library. A request to view, describe, OCR, caption, classify, or edit a generic image is outside this skill; handle it without applying chart-aesthetic rules.
 
+## Design Lenses
+
+- **Signal economy**: Treat data-ink ratio as a decision test, not a score to maximize. Let each visible mark encode data or help viewers decode it. Remove decorative ink before adding styling; retain axes, scales, uncertainty, and reference cues that protect interpretation.
+- **Perceptual honesty**: Make visual differences track data differences. Use coherent lightness progression and scale-aware color so the palette reveals structure without creating false boundaries or emphasis.
+
 ## Workflow
 
 ### 1. Inspect the intent and constraints
@@ -33,31 +38,32 @@ Keep these properties unchanged unless the user requests a semantic change:
 
 Make any necessary semantic change explicit in the response. Complete this step when the original and revised charts encode the same facts.
 
-### 3. Build the visual hierarchy
+### 3. Build a perceptually honest hierarchy
 
 - Use neutral structure, restrained context, and a small amount of emphasis. Treat 60-30-10 as a hierarchy heuristic, not a measurable area ratio.
 - Match color to meaning:
-  - nominal categories: distinct, similarly prominent hues;
-  - ordered categories and low-to-high values: a perceptually uniform sequential palette such as `viridis` or `magma`;
-  - change around a meaningful midpoint: a perceptually balanced diverging palette with the midpoint normalized correctly;
+  - nominal categories: a qualitative palette with distinguishable hues of comparable visual weight and no implied order;
+  - ordered categories and low-to-high values: a perceptually uniform sequential palette with monotonic lightness, such as `viridis`, `magma`, or `cividis`;
+  - change around a meaningful domain midpoint: a perceptually balanced diverging palette normalized around that value; do not invent a midpoint merely because the data has a mean;
   - periodic values such as direction or phase: a cyclic palette.
 - Reserve emphasis for data that carries the focal comparison. Use line style, marker shape, position, or text as a second cue when color alone is insufficient.
-- Prefer colorblind-safe choices and sufficient text/background contrast. Avoid rainbow and `jet` maps for ordered values because their lightness changes create false boundaries.
+- Prefer colorblind-safe choices and sufficient text/background contrast. Use lightness as the primary ordering cue in continuous maps. Avoid rainbow and `jet` maps for ordered values because their uneven, non-monotonic lightness creates false boundaries and misleading emphasis.
 - Use an insight title when evidence supports it; otherwise use a precise descriptive title. Keep units and necessary context in labels or a subtitle.
 - Label series directly when labels remain legible and stable. Use a compact legend when direct labels would overlap, clip, or overload a dense or interactive chart.
 
 Complete this step when viewers can identify the comparison, context, and emphasis without decoding decorative elements.
 
-### 4. Apply chart-specific decluttering
+### 4. Apply signal economy by chart type
 
-- Cartesian charts: soften only the gridlines needed for value lookup; reduce non-data spines and borders; prefer horizontal bars when long category labels would otherwise rotate.
+- Start with flat data marks and a restrained background. Add an effect only when it encodes meaning or materially improves lookup, grouping, or comparison.
+- Cartesian charts: keep gridlines on the axes needed for value lookup; lighten or remove spines that do not anchor a scale; remove duplicate ticks and labels; prefer horizontal bars when long category labels would otherwise rotate.
 - Time series: retain gridlines or reference markers that aid temporal lookup; label endpoints only when spacing permits.
 - Heatmaps and image plots: preserve cell boundaries, aspect ratio, colorbar, and axis structure needed to decode the matrix.
 - Small multiples: keep scales, typography, and encodings consistent across panels; remove repetition only when shared context remains unambiguous.
 - Dense, interactive, polar, geographic, 3D, dark-theme, and publication figures: adapt the defaults to their native coordinate system, interaction model, background, or specification instead of forcing Cartesian styling.
 - Layout: allocate stable space for titles, labels, annotations, legends, and colorbars. Preserve useful whitespace without shrinking the data region unnecessarily.
 
-Complete this step when every remaining non-data element helps orientation, comparison, or interpretation.
+Complete this step when every remaining non-data mark has a specific role in orientation, lookup, comparison, or interpretation.
 
 ### 5. Render and verify
 

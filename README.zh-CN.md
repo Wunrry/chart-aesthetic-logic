@@ -4,6 +4,40 @@
 
 一个用于创建、审查和优化 Python 图表的 AI Agent Skill，支持 Matplotlib、Seaborn 和 Plotly。它指导 Agent 在保护数据与统计含义的前提下，改进视觉层级、色彩编码、图表降噪、标注、无障碍表现，并验证实际渲染结果。
 
+## 优化前后对比
+
+每组对比使用完全相同的数据和图表语义。左侧为基础 Matplotlib 效果，右侧应用了本 Skill 的视觉层级、标注、配色和降噪逻辑。
+
+### 通用示例
+
+#### 分类柱状图
+
+![基础 Matplotlib 柱状图与 Skill 优化后的水平柱状图对比](assets/comparisons/01-categorical-bars.png)
+
+#### 时间序列
+
+![基础 Matplotlib 时间序列与 Skill 优化后的时间序列对比](assets/comparisons/02-time-series.png)
+
+#### 发散型热力图
+
+![基础 Matplotlib 热力图与 Skill 优化后的发散型热力图对比](assets/comparisons/03-diverging-heatmap.png)
+
+### 科研示例
+
+以下示例使用合成数据，仅用于展示。优化前后使用完全相同的置信区间、报告阈值、参考线和对数坐标。
+
+#### 纵向实验
+
+![基础纵向实验图与保留 95% 置信区间的 Skill 优化图对比](assets/research-comparisons/01-longitudinal-experiment.png)
+
+#### 差异表达火山图
+
+![基础火山图与保留效应量及显著性阈值的 Skill 优化图对比](assets/research-comparisons/02-volcano-plot.png)
+
+#### 森林图
+
+![基础森林图与保留优势比、置信区间及对数坐标的 Skill 优化图对比](assets/research-comparisons/03-forest-plot.png)
+
 ## 安装
 
 ```bash

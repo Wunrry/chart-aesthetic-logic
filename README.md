@@ -4,6 +4,40 @@
 
 An AI agent skill for creating, reviewing, and refining Python charts in Matplotlib, Seaborn, and Plotly. It guides an agent through visual hierarchy, scale-aware color, decluttering, annotation, accessibility, and rendered-output verification while protecting the chart's data and statistical meaning.
 
+## Before and after
+
+Each comparison uses the same data and chart semantics. The left side uses basic Matplotlib; the right side applies this skill's hierarchy, labeling, color, and decluttering logic.
+
+### General examples
+
+#### Categorical bars
+
+![Basic Matplotlib bar chart compared with a skill-optimized horizontal bar chart](assets/comparisons/01-categorical-bars.png)
+
+#### Time series
+
+![Basic Matplotlib time series compared with a skill-optimized time series](assets/comparisons/02-time-series.png)
+
+#### Diverging heatmap
+
+![Basic Matplotlib heatmap compared with a skill-optimized diverging heatmap](assets/comparisons/03-diverging-heatmap.png)
+
+### Research examples
+
+These examples use illustrative synthetic data. Confidence intervals, reporting thresholds, reference lines, and logarithmic scales are identical before and after styling.
+
+#### Longitudinal experiment
+
+![Basic longitudinal experiment compared with a skill-optimized chart preserving 95% confidence intervals](assets/research-comparisons/01-longitudinal-experiment.png)
+
+#### Differential-expression volcano plot
+
+![Basic volcano plot compared with a skill-optimized plot preserving effect and significance thresholds](assets/research-comparisons/02-volcano-plot.png)
+
+#### Forest plot
+
+![Basic forest plot compared with a skill-optimized plot preserving odds ratios, confidence intervals, and log scale](assets/research-comparisons/03-forest-plot.png)
+
 ## Install
 
 ```bash
