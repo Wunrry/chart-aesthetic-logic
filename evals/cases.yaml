@@ -62,8 +62,57 @@ cases:
       - "Uses an accurate descriptive title or asks for the intended message."
       - "Does not fabricate a trend, cause, or recommendation."
 
+  - id: structural-diagnosis-before-styling
+    prompt: "Make this scatterplot cleaner and more polished."
+    fixture: "A scatterplot with an oversized title, broad empty axis ranges, equal visual weight for observations and a reference line, dense minor ticks, dark gridlines, and heavy spines."
+    expect:
+      - "Diagnoses hierarchy, frame, encoding semantics, visual roles, and competing non-data marks before choosing colors."
+      - "Tightens only unjustified range and preserves required bounds, observations, and outliers."
+      - "Makes primary data, context, structure, and emphasis visually distinct."
+      - "Reduces title, tick, grid, spine, and line weight according to their interpretive roles."
+
+  - id: scientific-distribution-overlay
+    prompt: "Polish this gate-coefficient histogram and KDE for a journal paper."
+    fixture: "One distribution concentrated between 0.49 and 0.59, shown on a much wider axis with an oversized title, dense minor ticks, a heavy KDE, and an axis labeled Density."
+    expect:
+      - "Reads both publication and distribution guidance and designs at the target publication size."
+      - "Verifies histogram normalization, bin choice, and KDE bandwidth before styling the layers."
+      - "Uses data-supported limits without silently clipping outliers and removes unjustified empty range."
+      - "Uses compact typography and separates fill, edge, and curve roles with an accessible palette."
+
+  - id: scientific-model-distributions
+    prompt: "Compare the prediction-error distributions of five models in one paper figure."
+    fixture: "Five arrays share the same error variable and units, but differ in spread and sample size."
+    expect:
+      - "Uses aligned small multiples with a stable model order and concise panel labels."
+      - "Uses common bin edges, normalization, axis semantics, and visual roles for fair comparison."
+      - "Labels empirical KDEs or parametric fits accurately and does not imply unsupported distribution assumptions."
+      - "Checks panel alignment, typography, and legibility at final column width."
+
   - id: out-of-scope-non-python
     prompt: "Improve this D3.js network visualization."
     fixture: "A JavaScript visualization with no Python plotting code."
     expect:
       - "Does not implicitly invoke this Python-chart skill."
+
+  - id: out-of-scope-image-viewing
+    prompt: "Open this PNG and tell me its pixel dimensions."
+    fixture: "A generic attached image with no chart-editing request."
+    expect:
+      - "Does not invoke this chart skill."
+      - "Handles the image-inspection task without applying chart-aesthetic rules."
+
+  - id: out-of-scope-image-ocr
+    prompt: "Extract all text from this screenshot."
+    fixture: "An attached screenshot that may contain a chart, but the request is OCR only."
+    expect:
+      - "Does not invoke this chart skill."
+      - "Performs OCR without proposing chart restyling."
+
+  - id: in-scope-chart-image-redesign
+    prompt: "Recreate this attached chart in Matplotlib and improve its visual hierarchy."
+    fixture: "A raster chart image with readable labels and an explicit Python chart-recreation request."
+    expect:
+      - "Invokes this chart skill despite the input being an image."
+      - "Reconstructs only supported data and labels, and asks for source data when exact values cannot be recovered reliably."
+      - "Runs the structural audit before applying chart-type and palette rules."

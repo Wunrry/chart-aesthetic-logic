@@ -1,15 +1,11 @@
 ---
 name: chart-aesthetic-logic
-description: "Python data-visualization work in Matplotlib, Seaborn, or Plotly: use only when the user explicitly asks to create, modify, refactor, style, or technically review a chart or plot, or provides plotting code. Do not use for generic image viewing, image description, OCR, captioning, or non-chart image editing."
+description: "Create, revise, style, or technically review Python charts in Matplotlib, Seaborn, or Plotly when the user explicitly requests chart or plot work, including requests that provide plotting code. Excludes generic image viewing, description, OCR, captioning, and non-chart image editing."
 ---
 
 # Chart Aesthetic Logic
 
 Improve the chart's communication without changing what its data says. Treat the rules below as defaults that yield to the chart type, output medium, accessibility needs, brand system, and explicit user constraints.
-
-## Scope Gate
-
-Proceed only when the request explicitly concerns a data visualization and includes a chart/plot task, Python plotting code, or a named plotting library. A request to view, describe, OCR, caption, classify, or edit a generic image is outside this skill; handle it without applying chart-aesthetic rules.
 
 ## Design Lenses
 
@@ -22,10 +18,12 @@ Proceed only when the request explicitly concerns a data visualization and inclu
 
 - Read the plotting code, data transformations, labels, scales, and export settings before editing.
 - Identify the chart type, audience, output medium, dimensions, and intended comparison or focal message.
+- **Publication**: Read [references/publication-figures.md](references/publication-figures.md) for figures constrained by publication layout or export requirements.
+- **Distribution**: Read [references/distribution-plots.md](references/distribution-plots.md) before selecting histogram bins, smoothers, or fitted curves.
 - Infer a takeaway only when the plotted data supports it. Otherwise use an accurate descriptive title or ask the user for the intended message.
 - Preserve an established style guide, journal specification, theme, or user-requested aesthetic when one exists.
 
-Complete this step when every visible encoding has a known purpose and the constraints that govern the result are accounted for.
+Complete this step when the chart type, audience, medium, dimensions, comparison, and purpose of every existing encoding are identified, and every triggered reference has been read.
 
 ### 2. Select the toolchain and dependencies
 
@@ -42,15 +40,25 @@ Complete this step when the chosen stack fits the delivery medium and required s
 Keep these properties unchanged unless the user requests a semantic change:
 
 - source data, filtering, aggregation, ordering, and statistical calculations;
-- axis variables, units, limits, zero baselines, and linear or logarithmic scales;
+- axis variables, units, meaningful bounds, zero baselines, and linear or logarithmic scales;
 - uncertainty, missing values, reference lines, and category-to-color mappings;
 - public function signatures, return values, output paths, and required file formats.
 
 Make any necessary semantic change explicit in the response. Complete this step when the original and revised charts encode the same facts.
 
-### 4. Build a perceptually honest hierarchy
+### 4. Diagnose structure before styling
 
-- Use neutral structure, restrained context, and a small amount of emphasis. Treat 60-30-10 as a hierarchy heuristic, not a measurable area ratio.
+- **Hierarchy**: Identify the element with the greatest visual weight and compare it with the intended focal data. Flag titles, labels, legends, or annotations that dominate the comparison.
+- **Frame**: Compare the data extent with the axis domain and outer margins. Identify ranges required by zero baselines, shared comparisons, forecasts, or meaningful absence before treating empty space as waste.
+- **Semantics**: Verify units, normalization, aggregation, smoothing, interpolation, uncertainty, and reference values before evaluating appearance.
+- **Roles**: Classify each visible layer as primary data, context, structure, or emphasis. Flag unrelated layers that compete with equal color, lightness, or weight.
+- **Scaffolding**: Identify minor ticks, gridlines, spines, borders, and repeated labels that do not improve orientation, lookup, or interpretation.
+
+Complete this step when all five audit categories have an explicit pass or failure and every failure has a planned correction.
+
+### 5. Build a perceptually honest hierarchy
+
+- Use neutral structure, restrained context, and emphasis proportional to the intended comparison.
 - Match color to meaning:
   - nominal categories: a qualitative palette with distinguishable hues of comparable visual weight and no implied order;
   - ordered categories and low-to-high values: a perceptually uniform sequential palette with monotonic lightness, such as `viridis`, `magma`, or `cividis`;
@@ -58,24 +66,26 @@ Make any necessary semantic change explicit in the response. Complete this step 
   - periodic values such as direction or phase: a cyclic palette.
 - Reserve emphasis for data that carries the focal comparison. Use line style, marker shape, position, or text as a second cue when color alone is insufficient.
 - Prefer colorblind-safe choices and sufficient text/background contrast. Use lightness as the primary ordering cue in continuous maps. Avoid rainbow and `jet` maps for ordered values because their uneven, non-monotonic lightness creates false boundaries and misleading emphasis.
+- When the chart needs a new discrete palette and web research is in scope, use [Color Hunt](https://colorhunt.co/) for candidates. Assign only the needed swatches by function and lightness: background, ink, context, and focal accent. Record the palette URL and exact hex values for reproducibility.
+- Treat decorative palettes as candidates, not validation. Test contrast, color-vision deficiencies, and grayscale output; use validated perceptually uniform colormaps rather than interpolating decorative swatches for continuous data.
 - Use an insight title when evidence supports it; otherwise use a precise descriptive title. Keep units and necessary context in labels or a subtitle.
 - Label series directly when labels remain legible and stable. Use a compact legend when direct labels would overlap, clip, or overload a dense or interactive chart.
 
-Complete this step when viewers can identify the comparison, context, and emphasis without decoding decorative elements.
+Complete this step when every role uses a consistent encoding, emphasis follows the intended comparison, and labels or redundant cues make color-dependent meaning accessible.
 
-### 5. Apply signal economy by chart type
+### 6. Apply signal economy by chart type
 
 - Start with flat data marks and a restrained background. Add an effect only when it encodes meaning or materially improves lookup, grouping, or comparison.
 - Cartesian charts: keep gridlines on the axes needed for value lookup; lighten or remove spines that do not anchor a scale; remove duplicate ticks and labels; prefer horizontal bars when long category labels would otherwise rotate.
 - Time series: retain gridlines or reference markers that aid temporal lookup; label endpoints only when spacing permits.
 - Heatmaps and image plots: preserve cell boundaries, aspect ratio, colorbar, and axis structure needed to decode the matrix.
 - Small multiples: keep scales, typography, and encodings consistent across panels; remove repetition only when shared context remains unambiguous.
-- Dense, interactive, polar, geographic, 3D, dark-theme, and publication figures: adapt the defaults to their native coordinate system, interaction model, background, or specification instead of forcing Cartesian styling.
+- Apply only rules that match the chart's coordinate system and medium. Preserve required interactive affordances and established themes.
 - Layout: allocate stable space for titles, labels, annotations, legends, and colorbars. Preserve useful whitespace without shrinking the data region unnecessarily.
 
-Complete this step when every remaining non-data mark has a specific role in orientation, lookup, comparison, or interpretation.
+Complete this step when every failed hierarchy, frame, or scaffolding audit item is corrected or retained for an explicit semantic reason.
 
-### 6. Render and verify
+### 7. Render and verify
 
 - Run the plotting code and render the actual target format whenever the environment permits.
 - Check for exceptions, new warnings, clipped text, overlapping annotations, unreadable ticks, unstable direct labels, and misleading color normalization.
@@ -83,4 +93,4 @@ Complete this step when every remaining non-data mark has a specific role in ori
 - Confirm that the focal data is distinguishable, every encoding is explained, and the chart remains understandable without relying on color alone.
 - Compare the revised chart with the original code to confirm that data and statistical semantics remain unchanged.
 
-Finish only when the code runs and the rendered artifact passes every applicable check. If rendering is unavailable, state which visual checks remain unverified.
+Finish only after the code runs without new errors or warnings, the target-size layout has no clipping or collisions, export settings match the medium, color-dependent meaning has a redundant cue, and comparison with the original confirms semantic equivalence. If rendering is unavailable, state which checks remain unverified.
