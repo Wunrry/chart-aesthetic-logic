@@ -1,6 +1,6 @@
 ---
 name: chart-aesthetic-logic
-description: "Create, revise, style, or technically review Python charts in Matplotlib, Seaborn, or Plotly when the user explicitly requests chart or plot work, including requests that provide plotting code. Excludes generic image viewing, description, OCR, captioning, and non-chart image editing."
+description: "Create, revise, style, or technically review data charts in Matplotlib, Seaborn, Plotly, or LaTeX TikZ/PGFPlots when the user explicitly requests chart or plot work, including requests that provide plotting code. Excludes generic image viewing, description, OCR, captioning, and non-chart image editing."
 ---
 
 # Chart Aesthetic Logic
@@ -20,6 +20,7 @@ Improve the chart's communication without changing what its data says. Treat the
 - Identify the chart type, audience, output medium, dimensions, and intended comparison or focal message.
 - **Publication**: Read [references/publication-figures.md](references/publication-figures.md) for figures constrained by publication layout or export requirements.
 - **Distribution**: Read [references/distribution-plots.md](references/distribution-plots.md) before selecting histogram bins, smoothers, or fitted curves.
+- **TikZ/PGFPlots**: Read [references/tikz-figures.md](references/tikz-figures.md) for data plots authored in `.tex` and compiled with LaTeX.
 - Infer a takeaway only when the plotted data supports it. Otherwise use an accurate descriptive title or ask the user for the intended message.
 - Preserve an established style guide, journal specification, theme, or user-requested aesthetic when one exists.
 
@@ -29,7 +30,8 @@ Complete this step when the chart type, audience, medium, dimensions, comparison
 
 - Keep the existing plotting library when it can satisfy the output, interaction, and statistical requirements. Migrate only when another tool removes a real limitation, not merely to restyle a chart.
 - For rapid EDA and statistical graphics over tidy Pandas data, prefer Seaborn when its figure-level mappings, distribution plots, categorical plots, KDE, aggregation, or error-bar APIs reduce manual work. Set and verify the estimator, error-bar meaning, bootstrap behavior, and category ordering rather than accepting statistical defaults blindly.
-- For static papers, theses, and print-ready figures, prefer Matplotlib for precise control. Add SciencePlots when a `science`, `ieee`, `nature`, or related style matches the target format; apply it through a local style context, verify the journal's current dimensions and typography rules, and check LaTeX/font availability or use an appropriate `no-latex` combination.
+- For static papers, theses, and print-ready figures, prefer Matplotlib for precise control when the figure is authored in Python. Add SciencePlots when a `science`, `ieee`, `nature`, or related style matches the target format; apply it through a local style context, verify the journal's current dimensions and typography rules, and check LaTeX/font availability or use an appropriate `no-latex` combination.
+- For data plots that must share the manuscript's LaTeX fonts, math typesetting, dimensions, and vector output, prefer TikZ/PGFPlots inside the `.tex` project. Use it for small-to-medium static data and diagrams that benefit from document-native styling; keep Python/Seaborn/Matplotlib for exploratory analysis, large data, or workflows whose source of truth is already Python.
 - For web reports and interactive dashboards, prefer Plotly when hover, zoom, selection, or browser embedding is required. Use a host such as Dash or Streamlit when the task needs cross-filtering, application state, or controls across multiple figures.
 - When the selected tool is missing and dependency changes are in scope, install it with the project's package manager, update the manifest and lockfile, and verify both import and rendering. Keep dependencies project-local. When environment changes are out of scope, use the best fitting installed tool or state the missing dependency.
 
