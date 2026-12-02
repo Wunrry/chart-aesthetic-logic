@@ -1,0 +1,88 @@
+# Camera-ready engineering conference style (IEEE / NeurIPS / ICML)
+# Built-in STIXGeneral + stix mathtext guarantees identical LaTeX-Times feel everywhere.
+
+# --- Layout & Export ---
+figure.dpi: 150
+savefig.dpi: 300
+savefig.format: pdf
+figure.constrained_layout.use: True
+figure.facecolor: white
+axes.facecolor: white
+savefig.facecolor: white
+savefig.transparent: False
+
+# --- Font Embedding (TrueType; prevents IEEE PDF eXpress Type 3 errors) ---
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+
+# --- Typography (LaTeX-native serif register, calibrated for 1:1 print width) ---
+font.family: serif
+font.serif: STIXGeneral, Times New Roman, TeX Gyre Termes, Liberation Serif, DejaVu Serif
+mathtext.fontset: stix
+font.size: 8.5
+axes.titlesize: 9.0
+axes.titleweight: bold
+axes.titlepad: 4.5
+axes.labelsize: 8.5
+axes.labelpad: 3.0
+xtick.labelsize: 7.8
+ytick.labelsize: 7.8
+legend.fontsize: 7.5
+legend.title_fontsize: 7.8
+
+# --- Crisp Scientific Frame & Inward Ticks ---
+axes.spines.top: True
+axes.spines.right: True
+axes.spines.left: True
+axes.spines.bottom: True
+axes.linewidth: 0.65
+axes.edgecolor: 262626
+axes.labelcolor: 111827
+text.color: 111827
+axes.axisbelow: True
+
+# Subtle engineering lookup grid
+axes.grid: True
+axes.grid.axis: both
+grid.color: D4D4D8
+grid.linestyle: --
+grid.linewidth: 0.45
+grid.alpha: 0.85
+
+xtick.direction: in
+ytick.direction: in
+xtick.top: True
+ytick.right: True
+xtick.major.size: 3.2
+ytick.major.size: 3.2
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+xtick.minor.visible: False
+ytick.minor.visible: False
+xtick.color: 262626
+ytick.color: 262626
+
+# --- High-Contrast Engineering Palette (CVD-safe, refined saturation) ---
+# 1: Academic Crimson (Ours), 2: Deep Navy, 3: Forest Teal, 4: Ochre, 5: Plum, 6: Slate
+axes.prop_cycle: cycler('color', ['C0392B', '004488', '1B7837', 'D48806', '6B4C9A', '52525B'])
+
+# --- Marks ---
+lines.linewidth: 1.4
+lines.markersize: 4.2
+lines.markeredgecolor: white
+lines.markeredgewidth: 0.5
+patch.linewidth: 0.6
+errorbar.capsize: 2.0
+
+# --- Compact Technical Legend ---
+legend.frameon: True
+legend.facecolor: white
+legend.edgecolor: D4D4D8
+legend.framealpha: 0.92
+legend.fancybox: False
+legend.handlelength: 1.8
+legend.handletextpad: 0.45
+legend.columnspacing: 0.9
+legend.borderpad: 0.35
+legend.labelspacing: 0.3

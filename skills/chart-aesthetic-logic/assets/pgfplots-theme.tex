@@ -1,0 +1,55 @@
+% Semantic PGFPlots theme for academic manuscripts
+% Requires: \usepackage{pgfplots, xcolor}
+%           \usepgfplotslibrary{groupplots, fillbetween}
+% Always pin \pgfplotsset{compat=<installed-version>} in the figure preamble.
+
+% --- Okabe-Ito Colorblind-Safe Palette ---
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiVermilion}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiInk}{HTML}{1A1A1A}
+\definecolor{oiContext}{HTML}{6E6E6E}
+\definecolor{oiGrid}{HTML}{DCDCDC}
+
+% --- Redundant Encoding Cycle List (Color + Dash + Marker) ---
+\pgfplotscreateplotcyclelist{paper-okabe-ito}{
+	{oiBlue,      thick, solid,               mark=*,        mark size=1.6pt},
+	{oiVermilion, thick, densely dashed,      mark=square*,  mark size=1.5pt},
+	{oiGreen,     thick, densely dotted,      mark=triangle*,mark size=1.8pt},
+	{oiPurple,    thick, dashdotted,          mark=diamond*, mark size=1.8pt},
+	{oiOrange,    thick, densely dashdotdotted,mark=o,       mark size=1.6pt},
+	{oiContext,   semithick, solid,           mark=x,        mark size=1.8pt}
+}
+
+% --- Base Axis Style ---
+\pgfplotsset{
+	paper axis/.style={
+			cycle list name=paper-okabe-ito,
+			axis lines*=left,
+			axis line style={oiInk, line width=0.6pt},
+			tick style={oiInk, line width=0.5pt},
+			tick align=outside,
+			tick label style={font=\scriptsize, text=oiInk},
+			label style={font=\footnotesize, text=oiInk},
+			title style={font=\footnotesize\bfseries, text=oiInk, yshift=-2pt},
+			ymajorgrids=true,
+			xmajorgrids=false,
+			grid style={oiGrid, line width=0.4pt},
+			legend style={
+					draw=none,
+					fill=none,
+					font=\scriptsize,
+					cells={anchor=west},
+					row sep=1pt
+				},
+			every axis plot/.append style={line join=round, line cap=round},
+		},
+	% Semantic Layer Helpers
+	proposed/.style={oiBlue, line width=1.25pt, solid},
+	baseline/.style={oiContext, line width=0.9pt, densely dashed},
+	refline/.style={oiContext, line width=0.6pt, dotted, forget plot},
+	uncertainty band/.style={draw=none, fill opacity=0.16, forget plot},
+}
